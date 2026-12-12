@@ -1,0 +1,85 @@
+<!-- @author Shan Narayanan Sivakumar -->
+<!DOCTYPE html>
+<html lang="en">
+<%- include("./partials/header.ejs") %>
+
+    <div class="container">
+        <h1>Edit Product</h1>
+        <form action="/products/<%= product._id %>" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Code</label>
+                <input type="text" class="form-control" name="code" value="<%= product.code %>"
+                    pattern="[0-9]{3}-[0-9]{2}" title="Format: 101-01" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Category</label>
+                <select class="form-control" name="category">
+                    <% categories.forEach((category)=> { %>
+                        <option value="<%= category %>" <%=product.category===category ? "selected" : "" %>><%= category
+                                %>
+                        </option>
+                        <% }); %>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" name="name" value="<%= product.name %>" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Image</label>
+                <input type="text" class="form-control" name="image" value="<%= product.image %>" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" name="description" required><%= product.description %></textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Quantity</label>
+                <input type="number" class="form-control" name="quantity" min="0" value="<%= product.quantity %>"
+                    required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Unit price</label>
+                <input type="number" class="form-control" name="unit_price" step="0.01" min="0"
+                    value="<%= product.unit_price %>" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Brand</label>
+                <input type="text" class="form-control" name="specs[brand]"
+                    value="<%= product.specs ? product.specs.brand : '' %>" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Warranty (months)</label>
+                <input type="number" class="form-control" name="specs[warrantyMonths]" min="0"
+                    value="<%= product.specs ? product.specs.warrantyMonths : '' %>">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Tags (comma-separated)</label>
+                <input type="text" class="form-control" name="tags"
+                    value="<%= product.tags ? product.tags.join(', ') : '' %>">
+            </div>
+            <button type="submit" class="btn btn-brand">Save changes</button>
+            <a href="/products/<%= product._id %>" class="btn btn-secondary">Cancel</a>
+            <button type="button" class="btn btn-danger delete" data-id="<%= product._id %>">Delete</button>
+        </form>
+    </div>
+
+    <script>
+        const deleteButtons = document.querySelectorAll(".delete");
+        deleteButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                <!-- @reference: MDN - Window.confirm() (developer.mozilla.org) - browser confirmation dialog before delete -->
+                if (!confirm("Delete this product?")) return;
+                const endpoint = `/products/${button.dataset.id}`;
+                fetch(endpoint, { method: "DELETE" })
+                    .then((response) => response.json())
+                    .then((data) => window.location.href = data.redirect)
+                    .catch((err) => console.log(err));
+            });
+        });
+    </script>
+
+    <%- include("./partials/footer.ejs") %>
+        </body>
+
+</html>

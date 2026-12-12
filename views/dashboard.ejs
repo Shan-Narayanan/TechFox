@@ -1,0 +1,58 @@
+<!-- @author Shan Narayanan Sivakumar -->
+<!-- @reference Week 13 data_visualization_beginner.pdf -->
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("./partials/header.ejs") %>
+
+    <div class="container mt-4">
+        <h1 class="h2 page-title">TechFox Dashboard</h1><br>
+
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Total products</h5>
+                        <p class="card-text">
+                            <%= totalProducts %>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Total stock units</h5>
+                        <p class="card-text">
+                            <%= totalStock %>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Total product value</h5>
+                        <p class="card-text">€<%= totalValue.toFixed(2) %>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Out of stock</h5>
+                        <p class="card-text">
+                            <%= outOfStock %>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <%- include("./partials/chart.ejs") %>
+    </div>
+    <%- include("./partials/footer.ejs") %>
+        </body>
+
+</html>

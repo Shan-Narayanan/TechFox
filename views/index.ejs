@@ -1,0 +1,55 @@
+<!-- @author Shan Narayanan Sivakumar -->
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("./partials/header.ejs") %>
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="display-5 fw-bold">Tech hardware, built and tracked in one place</h1>
+            <p class="lead mt-3">TechFox manufactures monitors, laptops, audio gear and accessories. Check what is in
+                stock and see the dashboard.</p>
+            <a href="/products" class="btn btn-brand btn-lg me-2 mt-2">View products</a>
+            <a href="/dashboard" class="btn btn-outline-light btn-lg mt-2">Go to Dashboard</a>
+        </div>
+    </section>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-4">
+                <!-- @reference getbootstrap.com/docs/5.3/helpers/stretched-link/ -->
+                <div class="card h-100 shadow-sm hover-lift">
+                    <!-- dashboard.png: original illustration made for this project, no stock photo used -->
+                    <img src="/images/dashboard.png" class="card-img-top feature-img" alt="TechFox dashboard">
+                    <div class="card-body">
+                        <h5 class="card-title"><a href="/dashboard"
+                                class="stretched-link text-decoration-none text-reset">Dashboard</a></h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm hover-lift">
+                    <!-- @refrence https://www.storageworld.ie/product/medium-box/-->
+                    <img src="/images/homepage_products.jpg" class="card-img-top feature-img" alt="TechFox products">
+                    <div class="card-body">
+                        <h5 class="card-title"><a href="/products"
+                                class="stretched-link text-decoration-none text-reset">Products</a></h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm hover-lift">
+                    <!-- @reference https://ergo2work.ie/kinesis-tko-60-gaming-keyboard-kailh-box-white-qwerty-us -->
+                    <img src="/images/mechanical_keyboard.jpg" class="card-img-top feature-img" alt="Add a product">
+                    <div class="card-body">
+                        <h5 class="card-title"><a href="/products/new"
+                                class="stretched-link text-decoration-none text-reset">Add Product</a></h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <%- include("./partials/footer.ejs") %>
+        </body>
+
+</html>

@@ -1,0 +1,222 @@
+<!-- @author Shan Narayanan Sivakumar -->
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Stock units by category</h5>
+                <div style="height: 300px;">
+                    <canvas id="unitsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Inventory value by category</h5>
+                <div style="height: 300px;">
+                    <canvas id="valueChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Price vs stock</h5>
+                <div style="height: 300px;">
+                    <canvas id="scatterChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Top 5 products by inventory value</h5>
+                <div style="height: 300px;">
+                    <canvas id="topValueChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Average warranty by brand</h5>
+                <div style="height: 300px;">
+                    <canvas id="warrantyChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- @reference Chart.js(chartjs.org/docs/latest/getting-started/installation.html) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+    // @reference Week 13 slides
+    const chartColours = ["#e8691e", "#1c2b3a", "#2a9d8f", "#e9c46a", "#e76f51", "#7b5ea7", "#52b788", "#6c757d", "#f4a261", "#264653"];
+    function drawCharts(products) {
+
+        const byCategory = products.reduce((acc, product) => {
+            if (!acc[product.category]) {
+                acc[product.category] = { units: 0, value: 0 };
+            }
+            acc[product.category].units = acc[product.category].units + product.quantity;
+            acc[product.category].value = acc[product.category].value + (product.quantity * product.unit_price);
+            return acc;
+        }, {});
+        const labels = Object.keys(byCategory);
+        const units = labels.map((category) => byCategory[category].units);
+        const values = labels.map((category) => byCategory[category].value);
+
+        new Chart(document.getElementById("unitsChart"), {
+            type: "bar",
+            data: {
+                labels: labels,
+                datasets: [{ label: "Stock Units", data: units, backgroundColor: "#e8691e" }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 800 },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return context.label + ": " + context.parsed.y + " units";
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById("valueChart"), {
+            type: "doughnut",
+            data: {
+                labels: labels,
+                datasets: [{ label: "Inventory Value", data: values, backgroundColor: chartColours }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 800 },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const value = context.parsed;
+                                const percent = ((value / total) * 100).toFixed(1);
+                                return context.label + ": €" + value.toFixed(2) + " (" + percent + "%)";
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        const scatterData = products.map((product) => ({ x: product.unit_price, y: product.quantity, label: product.name }));
+        new Chart(document.getElementById("scatterChart"), {
+            type: "scatter",
+            data: {
+                datasets: [{ label: "Products", data: scatterData, backgroundColor: "#e8691e", borderColor: "#1c2b3a" }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 800 },
+                scales: {
+                    x: { title: { display: true, text: "Unit price (€)" } },
+                    y: { title: { display: true, text: "Stock units" } }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                const point = context.raw;
+                                return point.label + ": €" + point.x.toFixed(2) + ", " + point.y + " in stock";
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        const topFive = products
+            .map((product) => ({ name: product.name, value: product.quantity * product.unit_price }))
+            .sort((a, b) => b.value - a.value)
+            .slice(0, 5);
+        new Chart(document.getElementById("topValueChart"), {
+            type: "bar",
+            data: {
+                labels: topFive.map((item) => item.name),
+                datasets: [{ label: "Inventory Value (€)", data: topFive.map((item) => item.value), backgroundColor: chartColours }]
+            },
+            options: {
+                indexAxis: "y",
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 800 },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return context.label + ": €" + context.parsed.x.toFixed(2);
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        const byBrand = products.reduce((acc, product) => {
+            if (product.specs && product.specs.brand && typeof product.specs.warrantyMonths === "number") {
+                if (!acc[product.specs.brand]) {
+                    acc[product.specs.brand] = { total: 0, count: 0 };
+                }
+                acc[product.specs.brand].total = acc[product.specs.brand].total + product.specs.warrantyMonths;
+                acc[product.specs.brand].count = acc[product.specs.brand].count + 1;
+            }
+            return acc;
+        }, {});
+        const brands = Object.keys(byBrand);
+        const avgWarranty = brands.map((brand) => byBrand[brand].total / byBrand[brand].count);
+        new Chart(document.getElementById("warrantyChart"), {
+            type: "bar",
+            data: {
+                labels: brands,
+                datasets: [{ label: "Average Warranty (months)", data: avgWarranty, backgroundColor: "#1c2b3a" }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 800 },
+                scales: {
+                    y: { title: { display: true, text: "Months" } }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return context.label + ": " + context.parsed.y.toFixed(1) + " months on average";
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    fetch("/api/products")
+        .then((response) => response.json())
+        .then((products) => {
+            drawCharts(products);
+        })
+        .catch((err) => console.log(err));
+</script>

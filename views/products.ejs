@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- @author Shan Narayanan Sivakumar -->
+
+<%- include("./partials/header.ejs") %>
+
+    <div class="container mt-4">
+        <h1 class="h2 page-title">TechFox Products</h1><br>
+        <!-- @reference Week 10 lecture and lab for URL query strings (GET form) -->
+        <!-- @reference: CA-1 inventory.js -->
+        <form action="/products" method="GET" class="row g-2 mb-3">
+            <div class="col-12 col-md-3">
+                <!-- @reference: CA-1 inventory.js -->
+                <label for="selSearchType" class="form-label">Search by</label>
+                <select id="selSearchType" name="searchBy" class="form-select">
+                    <option value="code" <%=searchBy==="code" ? "selected" : "" %>>Product code</option>
+                    <option value="category" <%=searchBy==="category" ? "selected" : "" %>>Category</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-4 <%= searchBy === "category" ? "d-none" : "" %>" id="divCode">
+                <label for="txtSearch" class="form-label">Product code</label>
+                <input id="txtSearch" type="text" class="form-control" name="code"
+                    placeholder="Enter code (e.g., 101-01)" pattern="[0-9]{3}-[0-9]{2}" title="Format: 101-01"
+                    value="<%= code %>">
+            </div>
+            <div class="col-12 col-md-4 <%= searchBy === "code" ? "d-none" : "" %>" id="divCategory">
+                <label for="selCategory" class="form-label">Category</label>
+                <select id="selCategory" name="category" class="form-select">
+                    <option value="">Select a category</option>
+                    <% categories.forEach((cat)=> { %>
+                        <option value="<%= cat %>" <%=category===cat ? "selected" : "" %>><%= cat %>
+                        </option>
+                        <% }); %>
+                </select>
+            </div>
+            <div class="col-12 col-md-3">
+                <label for="selSort" class="form-label">Sort by</label>
+                <select id="selSort" name="sort" class="form-select">
+                    <option value="">Default order</option>
+                    <option value="price-asc" <%=sort==="price-asc" ? "selected" : "" %>>Price: low to high</option>
+                    <option value="price-desc" <%=sort==="price-desc" ? "selected" : "" %>>Price: high to low</option>
+                    <option value="name" <%=sort==="name" ? "selected" : "" %>>Name A to Z</option>
+                    <option value="stock" <%=sort==="stock" ? "selected" : "" %>>Stock: high to low</option>
+                    <option value="value" <%=sort==="value" ? "selected" : "" %>>Value: high to low</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-2 d-flex align-items-end">
+                <button class="btn btn-brand w-100">Search</button>
+            </div>
+        </form>
+        <!-- @reference CA-1 inventory.js -->
+        <script>
+            document.getElementById("selSearchType").addEventListener("change", function () {
+                var byCode = this.value === "code";
+                document.getElementById("divCategory").classList.toggle("d-none", byCode);
+                document.getElementById("divCode").classList.toggle("d-none", !byCode);
+                document.getElementById("txtSearch").value = "";
+                document.getElementById("selCategory").value = "";
+            });
+        </script>
+        <a href="/products/new" class="btn btn-brand mb-3">Add product</a>
+        <a href="/products" class="btn btn-secondary mb-3">Clear</a>
+
+        <div class="row">
+            <% if (products.length) { products.forEach(product=> { %>
+                <div class="col-md-3">
+                    <div class="card">
+                        <!-- Product image sources are listed in seeds.js -->
+                        <img src="/<%= product.image %>" class="card-img-top feature-img" alt="<%= product.name %>">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <%= product.name %>
+                            </h5>
+                            <p class="card-text">Code: <%= product.code %>
+                            </p>
+                            <p class="card-text">Category: <%= product.category %>
+                            </p>
+                            <p class="card-text">
+                                <%= product.description %>
+                            </p>
+                            <% if (product.specs && product.specs.brand) { %>
+                                <p class="card-text">Brand: <%= product.specs.brand %>
+                                </p>
+                                <% } %>
+                                    <% if (product.tags && product.tags.length) { %>
+                                        <p class="card-text">Tags: <%= product.tags.join(", ") %>
+                                </p>
+                            <% } %>
+                            <p class=" card-text">Stock: <%= product.quantity %>
+                                        </p>
+                                        <p class="card-text">Price: €<%= product.unit_price.toFixed(2) %>
+                                        </p>
+                                        <!-- Value uses the same quantity x unit price total as product-detail.ejs -->
+                                        <p class="card-text">Value: €<%= (product.quantity *
+                                                product.unit_price).toFixed(2) %>
+                                        </p>
+                                        <div class="d-flex justify-content-end">
+                                            <a href="/products/<%= product._id %>" class="btn btn-brand">View
+                                                product</a>
+                                        </div>
+                        </div>
+                    </div><br>
+                </div>
+                <% }); } else { %>
+                    <p>No products found.</p>
+                    <% } %>
+        </div>
+    </div>
+
+    <%- include("./partials/footer.ejs") %>
+        </body>
+
+</html>

@@ -1,0 +1,111 @@
+<!-- @author Shan Narayanan Sivakumar -->
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("./partials/header.ejs") %>
+
+    <div class="container mt-4">
+        <h1 class="h2 page-title">Frequently asked questions</h1>
+        <p class="text-muted mt-2">Quick answers about the products, the dashboard and the contact page.</p>
+
+        <!-- @reference CA1 faq.html -->
+        <div class="col-lg-9">
+            <div class="accordion shadow-sm" id="faqList">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq0"
+                            aria-expanded="true" aria-controls="faq0">What format do product
+                            codes use?</button>
+                    </h2>
+                    <div id="faq0" class="accordion-collapse collapse show" data-bs-parent="#faqList">
+                        <div class="accordion-body">Every code has three digits, a dash and two digits, for example
+                            101-01. Anything else shows an invalid format message.</div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">How do I add a new
+                            product?</button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                        <div class="accordion-body">Go to the Add Product page and fill in the code, category, name,
+                            image, description, quantity, unit price, brand, warranty and tags, then save. The product
+                            is stored in the database and appears on the Products page.</div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">How do I edit or delete
+                            a product?</button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                        <div class="accordion-body">Open the product from the Products page, then use Edit to change
+                            its details or Delete to remove it. Deleting asks for confirmation first.</div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">What does Out of Stock
+                            mean?</button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                        <div class="accordion-body">The product has a quantity of 0 in the inventory. The dashboard
+                            counts how many products are out of stock.</div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Where does the product
+                            data come from?</button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                        <div class="accordion-body">It is stored in a MongoDB database on the server. The app reads it
+                            with Node.js and shows it on the Products and Dashboard pages.</div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">What do the dashboard
+                            charts show?</button>
+                    </h2>
+                    <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                        <div class="accordion-body">The bar chart shows stock units by category and the doughnut chart
+                            shows inventory value by category. Hover over a bar or a slice to see the exact value; the
+                            doughnut also shows the percentage of the total.</div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">What is the "Other"
+                            category for?</button>
+                    </h2>
+                    <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                        <div class="accordion-body">For products that do not fit the nine main categories: Monitors,
+                            Computers, Laptops, Peripherals, Audio, Storage, Mobile, Wearables and Accessories.</div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">How can I contact
+                            TechFox?</button>
+                    </h2>
+                    <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                        <div class="accordion-body">Use the form on the Contact page. We reply within two working
+                            days.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include("./partials/footer.ejs") %>
+        </body>
+
+</html>

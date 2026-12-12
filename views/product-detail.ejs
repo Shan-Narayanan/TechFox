@@ -1,0 +1,63 @@
+<!-- @author Shan Narayanan Sivakumar -->
+<!DOCTYPE html>
+<html lang="en">
+<%- include("./partials/header.ejs") %>
+
+    <div class="container mt-4">
+        <p><a href="/products" class="btn btn-brand">← Back to Products</a></p>
+        <div class="row">
+            <div class="col-md-6">
+                <!-- Product image sources are listed in seeds.js, above each product image line. -->
+                <img src="/<%= product.image %>" class="img-fluid" alt="<%= product.name %>">
+            </div>
+            <div class="col-md-6">
+                <h1>
+                    <%= product.name %>
+                </h1>
+                <p>Code: <%= product.code %>
+                </p>
+                <p>Category: <%= product.category %>
+                </p>
+                <p>
+                    <%= product.description %>
+                </p>
+                <% if (product.specs && product.specs.brand) { %>
+                    <p>Brand: <%= product.specs.brand %>
+                    </p>
+                    <% } %>
+                        <% if (product.specs && product.specs.warrantyMonths) { %>
+                            <p>Warranty: <%= product.specs.warrantyMonths %> months</p>
+                            <% } %>
+                                <% if (product.tags && product.tags.length) { %>
+                                    <p>Tags: <%= product.tags.join(", ") %></p>
+                <% } %>
+                <p>Stock: <%= product.quantity %></p>
+                <p>Price: €<%= product.unit_price.toFixed(2) %></p>
+                <p>Total value: €<%= (product.quantity * product.unit_price).toFixed(2) %></p>
+               <a href=" /products/<%=product._id %>/edit" class="btn btn-brand">Edit</a>
+                                            <button type="button" class="btn btn-danger delete"
+                                                data-id="<%= product._id %>">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // @reference Week 12 lecture and lab
+        const deleteButtons = document.querySelectorAll(".delete");
+        deleteButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                <!-- @reference: MDN - Window.confirm() (developer.mozilla.org) - browser confirmation dialog before delete -->
+                if (!confirm("Delete this product?")) return;
+                const endpoint = `/products/${button.dataset.id}`;
+                fetch(endpoint, { method: "DELETE" })
+                    .then((response) => response.json())
+                    .then((data) => window.location.href = data.redirect)
+                    .catch((err) => console.log(err));
+            });
+        });
+    </script>
+
+    <%- include("./partials/footer.ejs") %>
+        </body>
+
+</html>

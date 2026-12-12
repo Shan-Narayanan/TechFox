@@ -1,0 +1,50 @@
+<!-- @author Shan Narayanan Sivakumar -->
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("./partials/header.ejs") %>
+
+    <div class="container mt-4">
+        <h1 class="h2 page-title">Contact us</h1>
+        <p class="text-muted mt-2">Ask about stock orders or delivery we reply within two working days.</p>
+
+        <% if (sent) { %>
+            <p>Thanks for your message we'll reply within two working days.</p>
+            <% } %>
+
+                <div class="row g-4">
+                    <div class="col-12 col-lg-7">
+                        <form action="/contact" method="POST">
+                            <div class="mb-3">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-control" name="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <!-- @reference developer.mozilla.org/en-US/docs/Web/HTML/Attributes/pattern -->
+                                <input type="email" class="form-control" name="email"
+                                    pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                                    title="Enter a valid email, e.g. name@example.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Message</label>
+                                <textarea rows="5" class="form-control" name="message" required></textarea>
+                            </div>
+                            <button class="btn btn-brand">Send message</button>
+                        </form>
+                    </div>
+                    <div class="col-12 col-lg-5">
+                        <div class="search-panel">
+                            <h2 class="h5">TechFox Manufacturing Ltd.</h2>
+                            <p class="mb-1">Dublin, Ireland</p>
+                            <p class="mb-1">Email: info@techfox.example</p>
+                            <p class="mb-0">Phone: +353 1 000 0000</p>
+                        </div>
+                    </div>
+                </div>
+    </div>
+
+    <%- include("./partials/footer.ejs") %>
+        </body>
+
+</html>

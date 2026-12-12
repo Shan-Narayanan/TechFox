@@ -1,0 +1,131 @@
+/* @author Shan Narayanan Sivakumar - my own CSS from CA1 (TechFox static site): colours, hero banner, header, footer and orange buttons. */
+body {
+  background-color: #f1f4f6;
+  color: #1c2b3a;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background-color: #1c2b3a;
+  color: #ffffff;
+  padding: 4.5rem 0;
+}
+
+.hero p {
+  max-width: 38rem;
+  color: #d5dce2;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dde2e6;
+}
+
+.site-logo {
+  height: 72px;
+  width: auto;
+  mix-blend-mode: multiply;
+  /*multiply makes the logo blend into the header*/
+}
+
+.site-brand-name {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #1c2b3a;
+  letter-spacing: 0.5px;
+}
+
+.site-header .nav-link {
+  text-transform: uppercase;
+  font-size: 1rem;
+  color: #5b6670;
+  padding: 0.5rem 0.9rem;
+  border-radius: 50rem;
+  margin: 0 0.15rem;
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link:focus,
+.site-header .nav-link.active {
+  background-color: #e8691e;
+  color: #ffffff;
+}
+
+@media (max-width: 991.98px) {
+  .site-logo {
+    height: 56px;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn-brand {
+  background-color: #e8691e;
+  color: #ffffff;
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+  background-color: #c9570f;
+  color: #ffffff;
+}
+
+/* ---------- Product images ---------- */
+.feature-img {
+  height: 200px;
+  object-fit: contain;
+  padding: 1rem;
+  background-color: #ffffff;
+}
+
+/* ---------- Page title ---------- */
+.page-title {
+  border-left: 5px solid #e8691e;
+  padding-left: 0.9rem;
+}
+
+/* ---------- Form panel ---------- */
+.search-panel {
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 4px rgba(28, 43, 58, 0.12);
+  padding: 1.25rem;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #1c2b3a;
+  color: #1c2b3a;
+}
+
+.footer-bottom {
+  font-size: 0.9rem;
+  color: #5b6670;
+}
+
+.site-footer a {
+  color: #1c2b3a;
+  text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+  color: #e8691e;
+  text-decoration: underline;
+}
+
+.site-footer .footer-links li {
+  padding: 0.15rem 0;
+}
+
+/* ---------- Home cards ---------- */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(28, 43, 58, 0.2);
+}
